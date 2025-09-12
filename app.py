@@ -6,10 +6,40 @@ load_dotenv()
 
 app = Flask(__name__)
 
+# Configuración de la base de datos PostgreSQL
+app.config['SQLALCHEMY_DATABASE_URI'] = os.getenv('DATABASE_URL')
+app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
+db = SQLAlchemy(app)
+
+# Modelo de Contacto
+class Estudiantes(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    nombre = db.Column(db.String(100), nullable=False)
+    apellido = db.Column(db.String(100), nullable=False)
+    email = db.Column(db.String(100), nullable=False)
+    telefono = db.Column(db.String(20), nullable=False)
+
+# Crear las tablas si no existen
+with app.app_context():
+    db.create_all()
+    db.session.commit()
 
 
 #Ruta principal home
 @app.route('/')
 def index():
     return "Hola, bienvenido a la aplicación de gestión de estudiantes."
+
+@app.route('/estudiantes' , methods=['POST'])
+def crear_estudiante():
+    json_data = request.get_json()
+    nuevo_estudiante = Estudiantes(
+        nombre=json_data['nombre'],
+        apellido=json_data['apellido'],
+        email=json_data['email'],
+        telefono=json_data['telefono']
+    )
+    db.session.add(nuevo_estudiante)
+    db.session.commit()
+    return {"message": "Estudiante creado exitosamente"}
