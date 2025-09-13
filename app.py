@@ -57,3 +57,16 @@ def obtener_estudiantes():
             'telefono': estudiante.telefono
         })
     return {'estudiantes': lista_estudiantes}
+
+@app.route('/actualizar/<int:id>', methods=['POST'])
+def actualizar_estudiante(id):
+    json_data = request.get_json()
+    estudiante = Estudiantes.query.get(id)
+    if not estudiante:
+        return {"error": "Estudiante no encontrado"}, 404
+    estudiante.nombre = json_data.get('nombre', estudiante.nombre)
+    estudiante.apellido = json_data.get('apellido', estudiante.apellido)
+    estudiante.email = json_data.get('email', estudiante.email)
+    estudiante.telefono = json_data.get('telefono', estudiante.telefono)
+    db.session.commit()
+    return {"message": "Estudiante actualizado exitosamente"}
