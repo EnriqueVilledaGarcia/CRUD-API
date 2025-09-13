@@ -43,3 +43,17 @@ def crear_estudiante():
     db.session.add(nuevo_estudiante)
     db.session.commit()
     return {"message": "Estudiante creado exitosamente"}
+
+@app.route('/informacion', methods=['GET'])
+def obtener_estudiantes():
+    estudiantes = Estudiantes.query.all()
+    lista_estudiantes = []
+    for estudiante in estudiantes:
+        lista_estudiantes.append({
+            'id': estudiante.id,
+            'nombre': estudiante.nombre,
+            'apellido': estudiante.apellido,
+            'email': estudiante.email,
+            'telefono': estudiante.telefono
+        })
+    return {'estudiantes': lista_estudiantes}
