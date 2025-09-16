@@ -70,3 +70,13 @@ def actualizar_estudiante(id):
     estudiante.telefono = json_data.get('telefono', estudiante.telefono)
     db.session.commit()
     return {"message": "Estudiante actualizado exitosamente"}
+
+
+@app.route('/eliminar/<int:id>', methods=['DELETE'])
+def eliminar_estudiante(id):
+    estudiante = Estudiantes.query.get(id)
+    if not estudiante:
+        return {"error": "Estudiante no encontrado"}, 404
+    db.session.delete(estudiante)
+    db.session.commit()
+    return {"message": "Estudiante eliminado exitosamente"} 
