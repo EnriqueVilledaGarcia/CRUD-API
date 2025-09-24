@@ -42,7 +42,7 @@ def crear_estudiante():
     )
     db.session.add(nuevo_estudiante)
     db.session.commit()
-    return {"message": "Estudiante creado exitosamente"}
+    return {"Mensaje": "Estudiante creado exitosamente"}
 
 @app.route('/informacion', methods=['GET'])
 def obtener_estudiantes():
@@ -69,14 +69,14 @@ def actualizar_estudiante(id):
     estudiante.email = json_data.get('email', estudiante.email)
     estudiante.telefono = json_data.get('telefono', estudiante.telefono)
     db.session.commit()
-    return {"message": "Estudiante actualizado exitosamente"}
+    return {"Mensaje": "Estudiante actualizado exitosamente"}
 
 
 @app.route('/eliminar/<int:id>', methods=['DELETE'])
 def eliminar_estudiante(id):
     estudiante = Estudiantes.query.get(id)
     if not estudiante:
-        return {"error": "Estudiante no encontrado"}, 404
+        return {"error": "Estudiante no encontrado"}
     db.session.delete(estudiante)
     db.session.commit()
-    return {"message": "Estudiante eliminado exitosamente"} 
+    return {"Mensaje": "Estudiante eliminado exitosamente"}
